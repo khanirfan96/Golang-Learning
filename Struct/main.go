@@ -96,12 +96,12 @@ func main() {
 		Password: "Secret",
 	}
 
-	jsonDate, err := json.Marshal(user)
+	jsonData, err := json.Marshal(user)
 
 	if err != nil {
 		fmt.Println("Error")
 		return
 	}
 
-	fmt.Println("Json Data", string(jsonDate))
+	fmt.Println("Json Data", string(jsonData))
 }
