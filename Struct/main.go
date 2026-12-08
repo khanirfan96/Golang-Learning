@@ -19,11 +19,11 @@ type Address struct {
 	State string
 }
 
-// Json converter Struct
+// Json converter Struct -- Iska mtlab ye hai ki agar hum struct ko json me convert krte hai to ye json me kaise dikhega.
 type Convert struct {
 	ID       int    `json:"id"`
 	Name     string `json:"name"`
-	Age      int    `josn:"age"`
+	Age      int    `json:"age"`
 	Password string `json:"-"`
 }
 
