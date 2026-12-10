@@ -20,6 +20,7 @@ func main() {
 
 	for i := 0; i < len(arr); i++ {
 		fmt.Println("Normal for loop ----", arr[i])
+		fmt.Println("Normal array loop ----", arr)
 	}
 
 	for index, value := range arr {
