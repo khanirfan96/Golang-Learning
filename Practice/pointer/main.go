@@ -78,7 +78,7 @@ type Employee struct {
 // 	return nil
 // }
 
-// Mini Employee Management System using pointer struct and slice operations
+//******** Mini Employee Management System using pointer struct and slice operations ********//
 
 // func addEmployee(employees *[]Employee, employee Employee) {
 // 	*employees = append(*employees, employee)
@@ -128,7 +128,7 @@ func getAllEmployees(employees []Employee) {
 
 func main() {
 
-	// Mini Employee Management System using pointer struct and slice operations
+	//******** Mini Employee Management System using pointer struct and slice operations ********//
 
 	employees := []Employee{
 		{ID: 1, Name: "Irfan", Department: "IT", Salary: 50000},
@@ -161,7 +161,7 @@ func main() {
 
 	getAllEmployees(employees)
 
-	// End Mini Employee Management System using pointer struct and slice operations
+	//******** End Mini Employee Management System using pointer struct and slice operations ********//
 
 	// users := []User{
 	// 	{ID: 1, Name: "Irfan Khan", Age: 20},
