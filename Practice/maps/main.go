@@ -12,7 +12,44 @@ type Student struct {
 }
 
 func addStudents(students map[int]Student, id int, student Student) {
+	for ID := range students {
+		if ID == id {
+			fmt.Println("Student Already Exist")
+			return
+		}
+	}
 	students[id] = student
+}
+
+func getStudentByID(students map[int]Student, id int) *Student {
+	student, exist := students[id]
+
+	if !exist {
+		return nil
+	}
+
+	return &student
+}
+
+func updateStudentMarks(students map[int]Student, id int, marks int) {
+
+	if marks < 0 {
+		fmt.Println("Marks canot be less than 0")
+		return
+	}
+
+	for ID := range students {
+		if ID == id {
+			student := students[id]
+			student.Marks = marks
+			students[id] = student
+			fmt.Println("Updated Student", student)
+			break
+		} else {
+			fmt.Println("Student not found")
+		}
+	}
+
 }
 
 func main() {
@@ -106,8 +143,17 @@ func main() {
 		104: {Name: "Bob", Marks: 25},
 	}
 
-	addStudents(students, 105, Student{Name: "Bobby", Marks: 05})
+	// addStudents(students, 105, Student{Name: "Bobby", Marks: 05})
+	// fmt.Println("Student Added", students)
 
-	fmt.Println("Student Added", students)
+	// student := getStudentByID(students, 101)
 
+	// if student != nil {
+	// 	fmt.Println("Name:", student.Name)
+	// 	fmt.Println("Marks:", student.Marks)
+	// } else {
+	// 	fmt.Println("Student not found")
+	// }
+
+	updateStudentMarks(students, 101, 100)
 }
