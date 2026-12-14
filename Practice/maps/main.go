@@ -11,45 +11,56 @@ type Student struct {
 	Marks int
 }
 
-func addStudents(students map[int]Student, id int, student Student) {
-	for ID := range students {
-		if ID == id {
-			fmt.Println("Student Already Exist")
-			return
-		}
-	}
-	students[id] = student
-}
+// func addStudents(students map[int]Student, id int, student Student) {
+// 	for ID := range students {
+// 		if ID == id {
+// 			fmt.Println("Student Already Exist")
+// 			return
+// 		}
+// 	}
+// 	students[id] = student
+// }
 
-func getStudentByID(students map[int]Student, id int) *Student {
+// func getStudentByID(students map[int]Student, id int) *Student {
+// 	student, exist := students[id]
+
+// 	if !exist {
+// 		return nil
+// 	}
+
+// 	return &student
+// }
+
+// func updateStudentMarks(students map[int]Student, id int, marks int) {
+
+// 	if marks < 0 {
+// 		fmt.Println("Marks canot be less than 0")
+// 		return
+// 	}
+
+// 	for ID := range students {
+// 		if ID == id {
+// 			student := students[id]
+// 			student.Marks = marks
+// 			students[id] = student
+// 			fmt.Println("Updated Student", student)
+// 			break
+// 		} else {
+// 			fmt.Println("Student not found")
+// 		}
+// 	}
+
+// }
+
+func deleteStudentByID(students map[int]Student, id int) {
 	student, exist := students[id]
 
 	if !exist {
-		return nil
+		fmt.Println("Student Not Found")
+	} else {
+		delete(students, id)
+		fmt.Println("Student Deleted Successfully", student)
 	}
-
-	return &student
-}
-
-func updateStudentMarks(students map[int]Student, id int, marks int) {
-
-	if marks < 0 {
-		fmt.Println("Marks canot be less than 0")
-		return
-	}
-
-	for ID := range students {
-		if ID == id {
-			student := students[id]
-			student.Marks = marks
-			students[id] = student
-			fmt.Println("Updated Student", student)
-			break
-		} else {
-			fmt.Println("Student not found")
-		}
-	}
-
 }
 
 func main() {
@@ -122,10 +133,10 @@ func main() {
 	// appendUser := Employee{Name: "Alice", Salary: 70000}
 	// employees[103] = appendUser
 
-	// // Salary update
+	// Salary update
 	// employees[102] = Employee{Name: "John", Salary: 75000}
 
-	// // Better Approach for updating salary
+	// Better Approach for updating salary
 	// emp := employees[102]
 	// emp.Salary = 75000
 	// employees[102] = emp
@@ -155,5 +166,8 @@ func main() {
 	// 	fmt.Println("Student not found")
 	// }
 
-	updateStudentMarks(students, 101, 100)
+	// updateStudentMarks(students, 101, 100)
+
+	deleteStudentByID(students, 104)
+	fmt.Println("Students List...", students)
 }

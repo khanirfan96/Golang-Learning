@@ -11,9 +11,9 @@ import "fmt"
 // }
 
 type Employee struct {
-	ID         int
 	Name       string
 	Department string
+	ID         int
 	Salary     float64
 }
 
