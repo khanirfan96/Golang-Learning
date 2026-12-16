@@ -161,19 +161,25 @@ func main() {
 	// fmt.Printf("Total    : %.2f\n", total)
 
 	reader := bufio.NewReader(os.Stdin)
-	
-	fmt.Print("Please open the file \n")
+
+	fmt.Print("Enter file name: ")
 	input, _ := reader.ReadString('\n')
 	input = strings.TrimSpace(input)
-	file, err := os.Open(input)
 
-	if err != nil {
-		fmt.Println("File not found", err)
-		fmt.Printf("Error Type %T", err)
+	if input == "" {
+		fmt.Println("❌ Please enter a file name.")
 		return
 	}
 
-	fmt.Println("File Opened: ", input)
+	file, err := os.Open(input)
+	if err != nil {
+		fmt.Println("❌ File not found:", input)
+		fmt.Println("Debug:", err)
+		fmt.Printf("Debug type: %T\n", err)
+		return
+	}
+
+	fmt.Println("✅ File opened:", input)
 	file.Close()
 
 }
