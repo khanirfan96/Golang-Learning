@@ -7,7 +7,7 @@ import (
 
 func divide(a, b int) (int, error) {
 	if b == 0 {
-		return 0, errors.New("Cannot divide by 0")
+		return 0, errors.New("cannot divide by 0")
 	}
 
 	ans := a / b
@@ -15,7 +15,7 @@ func divide(a, b int) (int, error) {
 }
 
 func findUser(id int) error {
-	return fmt.Errorf("User with id %d not found", id)
+	return fmt.Errorf("user with id %d not found", id)
 }
 
 func main() {
