@@ -1,12 +1,51 @@
 package main
 
 import (
-	"bufio"
+	// "bufio"
 	"fmt"
-	"os"
+	// "os"
 	// "strconv"
-	"strings"
+	// "strings"
 )
+
+type Product struct {
+	Name     string
+	Price    float64
+	Quantity int
+}
+
+type Service struct {
+	Name        string
+	Hours       int
+	RatePerHour float64
+}
+
+type Billable interface {
+	Total() float64
+}
+
+func (p Product) Total() float64 {
+	return p.Price * float64(p.Quantity)
+}
+
+func (s Service) Total() float64 {
+	return float64(s.Hours) * s.RatePerHour
+}
+
+func PrintBill(b Billable) {
+	fmt.Printf("Bill: %.2f\n", b.Total())
+}
+
+// func (p Product) IsValid() bool {
+// 	return p.Name != "" && p.Price > 0 && p.Quantity > 0
+// }
+
+// func (p Product) IsValid() bool {
+// 	if p.Name != "" && p.Price > 0 && p.Quantity > 0 {
+// 		return true
+// 	}
+// 	return false
+// }
 
 func main() {
 
@@ -160,26 +199,57 @@ func main() {
 	// fmt.Println("Quantity :", quantity)
 	// fmt.Printf("Total    : %.2f\n", total)
 
-	reader := bufio.NewReader(os.Stdin)
+	// reader := bufio.NewReader(os.Stdin)
 
-	fmt.Print("Enter file name: ")
-	input, _ := reader.ReadString('\n')
-	input = strings.TrimSpace(input)
+	// fmt.Print("Enter file name: ")
+	// input, _ := reader.ReadString('\n')
+	// input = strings.TrimSpace(input)
 
-	if input == "" {
-		fmt.Println("❌ Please enter a file name.")
-		return
-	}
+	// if input == "" {
+	// 	fmt.Println("❌ Please enter a file name.")
+	// 	return
+	// }
 
-	file, err := os.Open(input)
-	if err != nil {
-		fmt.Println("❌ File not found:", input)
-		fmt.Println("Debug:", err)
-		fmt.Printf("Debug type: %T\n", err)
-		return
-	}
+	// file, err := os.Open(input)
+	// if err != nil {
+	// 	fmt.Println("❌ File not found:", input)
+	// 	fmt.Println("Debug:", err)
+	// 	fmt.Printf("Debug type: %T\n", err)
+	// 	return
+	// }
 
-	fmt.Println("✅ File opened:", input)
-	file.Close()
+	// fmt.Println("✅ File opened:", input)
+	// file.Close()
+
+	// p1 := Product{Name: "Dairy Milk", Price: 50.20, Quantity: 10}
+	// p2 := Product{Name: "Roland", Price: 10.00, Quantity: 0}
+
+	// if p1.IsValid() {
+	// 	total := p1.Total()
+	// 	fmt.Printf("Total: %.2f\n", total)
+	// } else {
+	// 	fmt.Println("Invalid Product:", p1.Name)
+	// }
+
+	// if p2.IsValid() {
+	// 	total := p2.Total()
+	// 	fmt.Printf("Total: %.2f\n", total)
+	// } else {
+	// 	fmt.Println("Invalid Product:", p2.Name)
+	// }
+
+	// Expected Output
+	// p1 = It will print Total
+	// p2 = Invalid Product: Roland
+
+	p := Product{"Notebook", 40, 3}
+	s := Service{"Repair", 2, 150.50}
+
+	PrintBill(p)
+	PrintBill(s)
+	
+	// Expected 
+	// Bill: 120.00
+	// Bill: 301.00
 
 }
