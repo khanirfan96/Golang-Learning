@@ -2,39 +2,67 @@ package main
 
 import (
 	// "bufio"
+	"errors"
 	"fmt"
+	"strconv"
 	// "os"
 	// "strconv"
 	// "strings"
 )
 
-type Product struct {
-	Name     string
-	Price    float64
-	Quantity int
-}
+// type Product struct {
+// 	Name     string
+// 	Price    float64
+// 	Quantity int
+// }
 
-type Service struct {
-	Name        string
-	Hours       int
-	RatePerHour float64
-}
+// type QuantityError struct {
+// 	Name     string
+// 	Quantity int
+// }
 
-type Billable interface {
-	Total() float64
-}
+// type Service struct {
+// 	Name        string
+// 	Hours       int
+// 	RatePerHour float64
+// }
 
-func (p Product) Total() float64 {
-	return p.Price * float64(p.Quantity)
-}
+// type Billable interface {
+// 	Total() float64
+// }
 
-func (s Service) Total() float64 {
-	return float64(s.Hours) * s.RatePerHour
-}
+// func (p Product) Total() float64 {
+// 	return p.Price * float64(p.Quantity)
+// }
 
-func PrintBill(b Billable) {
-	fmt.Printf("Bill: %.2f\n", b.Total())
-}
+// func (s Service) Total() float64 {
+// 	return float64(s.Hours) * s.RatePerHour
+// }
+
+// func PrintBill(b Billable) {
+// 	fmt.Printf("Bill: %.2f\n", b.Total())
+// }
+
+// func (q QuantityError) Error() string {
+// 	return fmt.Sprintf("%s ki quantity galat hai: %d", q.Name, q.Quantity)
+// }
+
+// func (p Product) Validate() error {
+// 	if p.Name == "" {
+// 		return errors.New("naam khaali hai")
+// 	}
+
+// 	if p.Price <= 0 {
+// 		return errors.New("price galat hai")
+// 	}
+
+// 	if p.Quantity <= 0 {
+// 		return QuantityError{Name: p.Name, Quantity: p.Quantity}
+// 	}
+
+// 	return nil
+
+// }
 
 // func (p Product) IsValid() bool {
 // 	return p.Name != "" && p.Price > 0 && p.Quantity > 0
@@ -46,6 +74,33 @@ func PrintBill(b Billable) {
 // 	}
 // 	return false
 // }
+
+var ErrZeroQuantity = errors.New("quantity kam se kam 1 honi chahiye")
+
+func ParseQuantity(input string) (int, error) {
+	num, err := strconv.Atoi(input)
+	if err != nil {
+		return 0, fmt.Errorf("quantity '%s' padh nahi paye: %v", input, err)
+	}
+
+	if num <= 0 {
+		return 0, fmt.Errorf("quantity %d: %v", num, ErrZeroQuantity)
+	}
+
+	return num, nil
+}
+
+func Check(input string) {
+	num, err := ParseQuantity(input)
+	if err != nil {
+		fmt.Println("Error:", err)
+		if errors.Is(err, ErrZeroQuantity) {
+			fmt.Println("Tip: 1 ya usse zyada likho")
+		}
+		return
+	}
+	fmt.Println("Quantity:", num)
+}
 
 func main() {
 
@@ -242,14 +297,62 @@ func main() {
 	// p1 = It will print Total
 	// p2 = Invalid Product: Roland
 
-	p := Product{"Notebook", 40, 3}
-	s := Service{"Repair", 2, 150.50}
+	// p := Product{"Notebook", 40, 3}
+	// s := Service{"Repair", 2, 150.50}
 
-	PrintBill(p)
-	PrintBill(s)
-	
-	// Expected 
+	// PrintBill(p)
+	// PrintBill(s)
+
+	// Expected
 	// Bill: 120.00
 	// Bill: 301.00
+
+	// p1 := Product{Name: "Notebook", Price: 40.00, Quantity: 3}
+	// p2 := Product{Name: "", Price: 20.00, Quantity: 1}
+	// p3 := Product{Name: "Pen", Price: 10.00, Quantity: 0}
+
+	// err := p1.Validate()
+
+	// if err != nil {
+	// 	fmt.Println("Error:", err)
+	// } else {
+	// 	fmt.Printf("Total: %.2f\n", p1.Total())
+	// }
+
+	// err = p2.Validate()
+
+	// if err != nil {
+	// 	fmt.Println("Error:", err)
+	// } else {
+	// 	fmt.Printf("Total: %.2f\n", p2.Total())
+	// }
+
+	// err = p3.Validate()
+
+	// if err != nil {
+	// 	fmt.Println("Error:", err)
+	// } else {
+	// 	fmt.Printf("Total: %.2f\n", p3.Total())
+	// }
+
+	// Expected
+	// Total: 120.00
+	// Error: naam khaali hai
+	// Error: quantity galat hai
+
+	// Bonus Expected
+	// Total: 120.00
+	// Error: naam khaali hai
+	// Error: Pen ki quantity galat hai: 0
+
+	Check("3")
+	Check("abc")
+	Check("0")
+
+	// Expected
+	// Quantity: 3
+	// Error: Quantity 'abc' padh nahi paaye: strconv.Atoi: parsing "abc": invalid syntax
+	// Error: Quantity 0: 0 number allowed nahi hai
+	// Tip: Quantity 1 ya usse zyada likho
 
 }
